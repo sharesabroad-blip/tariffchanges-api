@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "Tariff Changes API",
+    "description": "Free US import duty and landed cost estimates as JSON. No key, 10 calls a minute per address. Commercial keys by email (contact@tariffchanges.com), sent in the X-Api-Key header.\n\nData comes from the USITC Harmonized Tariff Schedule, Federal Register notices (USTR, Commerce, CBP, Executive Office of the President), USTR Section 301 actions and CBP fee tables.\n\nEvery answer is an estimate from public sources, not a customs ruling, not legal or tax advice. No free-trade-agreement rate is ever applied; each answer says so in its tradePreference field. Show the disclaimer and the data update time (dataAsOf) with every number.\n\nDocs: https://tariffchanges.com/api/\nOpenAPI: https://tariffchanges.com/.well-known/openapi.json\nMCP connector at https://tariffchanges.com/mcp (coming).\n\nExample answers in this collection are real answers from Dec 21, 2026, trimmed to fit.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Duty stack for a heading and origin",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "YOUR_KEY",
+            "disabled": true,
+            "description": "Optional. Commercial keys only. Leave this off for the free tier (10 calls a minute per address)."
+          }
+        ],
+        "url": {
+          "raw": "https://tariffchanges.com/api/v1/rate?hts=4202&origin=CN",
+          "protocol": "https",
+          "host": [
+            "tariffchanges",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "rate"
+          ],
+          "query": [
+            {
+              "key": "hts",
+              "value": "4202"
+            },
+            {
+              "key": "origin",
+              "value": "CN"
+            }
+          ]
+        },
+        "description": "The US duty stack for a tariff heading or line from one origin country: general rate, added duties (Section 301, Section 232 and others), total percent, what is not checked, sources and the data date.\n\nOptional: view=compact (one short row per line), limit (1 to 400) and offset to page through big headings."
+      },
+      "response": [
+        {
+          "name": "Example (trimmed, real answer from Dec 21, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://tariffchanges.com/api/v1/rate?hts=4202&origin=CN",
+              "protocol": "https",
+              "host": [
+                "tariffchanges",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rate"
+              ],
+              "query": [
+                {
+                  "key": "hts",
+                  "value": "4202"
+                },
+                {
+                  "key": "origin",
+                  "value": "CN"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"ok\": true,\n  \"disclaimer\": \"This is an estimate from public sources, not a customs ruling, not legal or tax advice, and not a substitute for a licensed customs broker or counsel. Duty, fees and AD/CVD can change without notice. Classification is your or your broker's responsibility. We do not file entries.\",\n  \"dataAsOf\": {\n    \"label\": \"Dec 21, 2026, 8:19 AM EST\",\n    \"generatedAt\": \"2026-12-21T13:19:06.112Z\",\n    \"htsRevision\": \"2026HTSRev24\",\n    \"noticesCheckedAt\": \"2026-12-21T06:03:00.066Z\",\n    \"dataHash\": \"e6ed971c64a2280bc457d2c74d88ab861bead429\"\n  },\n  \"query\": {\n    \"hts\": \"4202\",\n    \"origin\": \"CN\",\n    \"day\": \"2026-12-21\"\n  },\n  \"view\": \"full\",\n  \"returned\": 84,\n  \"total\": 84,\n  \"next\": null,\n  \"heading\": {\n    \"heading\": \"4202\",\n    \"chapter\": \"42\",\n    \"title\": \"Trunks, suitcases, vanity cases, attache cases, briefcases, school sat ...\"\n  },\n  \"origin\": {\n    \"code\": \"CN\",\n    \"name\": \"China\"\n  },\n  \"page\": \"https://tariffchanges.com/rate/4202/cn/\",\n  \"tradePreference\": {\n    \"applied\": false,\n    \"agreementsForOrigin\": [],\n    \"note\": \"Not applied. These figures use the general (column 1) rate plus the added duties; no free-trade-agreement or preference rate is applied, because whether a shipment qualifies depends on rules of origin and documents. If an agreement covers your origin, the duty owed can be lower; confirm eligibility with your broker. We know of no US free-trade agreement for this origin.\"\n  },\n  \"lines\": [\n    {\n      \"hts\": \"4202.11.00.30\",\n      \"description\": \"With outer surface of leather or of composition leather › Attache cases, briefcases, school satchels, occupational luggage cases and similar containers\",\n      \"unit\": \"No.\",\n      \"generalRate\": \"8%\",\n      \"generalPct\": 8,\n      \"addedDuties\": [\n        {\n          \"program\": \"SECTION_301\",\n          \"name\": \"Section 301\",\n          \"pct\": 12.5,\n          \"kind\": \"adds\",\n          \"setTotalPct\": null,\n          \"inForceSince\": \"2026-07-24\",\n          \"chapter99\": \"9903.05.20-9903.05.84 (headings by country)\",\n          \"source\": \"https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies\",\n          \"condition\": null\n        },\n        {\n          \"program\": \"SECTION_301\",\n          \"name\": \"Section 301\",\n          \"pct\": 25,\n          \"kind\": \"adds\",\n          \"setTotalPct\": null,\n          \"inForceSince\": \"2019-05-10\",\n          \"chapter99\": \"9903.88.03\",\n          \"source\": \"https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china\",\n          \"condition\": null\n        }\n      ],\n      \"setTotals\": [],\n      \"totalPct\": 45.5,\n      \"totalNote\": null,\n      \"perUnitDuties\": [],\n      \"dutyOn10000Usd\": 4550,\n      \"importBans\": [],\n      \"listedNotAdded\": []\n    }\n  ],\n  \"coverage\": [\n    {\n      \"layer\": \"General (column 1) duty\",\n      \"status\": \"Included\",\n      \"note\": \"USITC Harmonized Tariff Schedule 2026HTSRev24\",\n      \"officialSources\": []\n    }\n  ],\n  \"adcvd\": {\n    \"status\": \"None found in our list\",\n    \"note\": \"None found in our list of 757 orders; the list can miss orders newer than their first review notice.\",\n    \"orders\": [],\n    \"more\": 0\n  },\n  \"sources\": [\n    {\n      \"name\": \"USITC Harmonized Tariff Schedule\",\n      \"url\": \"https://hts.usitc.gov/\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Landed cost for one tariff line",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "YOUR_KEY",
+            "disabled": true,
+            "description": "Optional. Commercial keys only. Leave this off for the free tier (10 calls a minute per address)."
+          }
+        ],
+        "url": {
+          "raw": "https://tariffchanges.com/api/v1/landed-cost?hts=4202.11.00.30&origin=CN&value=10000",
+          "protocol": "https",
+          "host": [
+            "tariffchanges",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "landed-cost"
+          ],
+          "query": [
+            {
+              "key": "hts",
+              "value": "4202.11.00.30"
+            },
+            {
+              "key": "origin",
+              "value": "CN"
+            },
+            {
+              "key": "value",
+              "value": "10000"
+            }
+          ]
+        },
+        "description": "Itemized landed cost estimate for one tariff line: duty per layer, merchandise processing fee, harbor maintenance fee, total government charges and all-in cost.\n\nOptional: freight, insurance, quantity, mode (ocean or air). Anything left out is counted as 0 and the answer says so."
+      },
+      "response": [
+        {
+          "name": "Example (trimmed, real answer from Dec 21, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://tariffchanges.com/api/v1/landed-cost?hts=4202.11.00.30&origin=CN&value=10000",
+              "protocol": "https",
+              "host": [
+                "tariffchanges",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "landed-cost"
+              ],
+              "query": [
+                {
+                  "key": "hts",
+                  "value": "4202.11.00.30"
+                },
+                {
+                  "key": "origin",
+                  "value": "CN"
+                },
+                {
+                  "key": "value",
+                  "value": "10000"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"ok\": true,\n  \"disclaimer\": \"This is an estimate from public sources, not a customs ruling, not legal or tax advice, and not a substitute for a licensed customs broker or counsel. Duty, fees and AD/CVD can change without notice. Classification is your or your broker's responsibility. We do not file entries.\",\n  \"dataAsOf\": {\n    \"label\": \"Dec 21, 2026, 8:19 AM EST\",\n    \"generatedAt\": \"2026-12-21T13:19:06.112Z\",\n    \"htsRevision\": \"2026HTSRev24\",\n    \"noticesCheckedAt\": \"2026-12-21T06:03:00.066Z\",\n    \"dataHash\": \"e6ed971c64a2280bc457d2c74d88ab861bead429\"\n  },\n  \"query\": {\n    \"hts\": \"4202110030\",\n    \"origin\": \"CN\",\n    \"value\": 10000,\n    \"freight\": 0,\n    \"insurance\": 0,\n    \"quantity\": 0,\n    \"mode\": \"ocean\",\n    \"day\": \"2026-12-21\"\n  },\n  \"line\": {\n    \"hts\": \"4202.11.00.30\",\n    \"description\": \"With outer surface of leather or of composition leather › Attache cases, briefcases, school satchels, occupational luggage cases and similar containers\",\n    \"generalRate\": \"8%\",\n    \"unit\": \"No.\"\n  },\n  \"origin\": {\n    \"code\": \"CN\",\n    \"name\": \"China\"\n  },\n  \"page\": \"https://tariffchanges.com/calculator/?h=4202&c=CN\",\n  \"totals\": {\n    \"dutyUsd\": 4550,\n    \"governmentChargesUsd\": 4597.14,\n    \"landedCostUsd\": 14597.14\n  },\n  \"items\": [\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Product value\",\n      \"usd\": 10000\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Freight\",\n      \"usd\": 0\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Insurance\",\n      \"usd\": 0\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"General duty (rate 8%)\",\n      \"usd\": 800\n    },\n    {\n      \"inForceSince\": \"2026-07-24\",\n      \"setTotalPct\": null,\n      \"item\": \"Section 301 12.5%\",\n      \"usd\": 1250\n    },\n    {\n      \"inForceSince\": \"2019-05-10\",\n      \"setTotalPct\": null,\n      \"item\": \"Section 301 25%\",\n      \"usd\": 2500\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Merchandise processing fee\",\n      \"usd\": 34.64\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Harbor maintenance fee\",\n      \"usd\": 12.5\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"Total government charges\",\n      \"usd\": 4597.14\n    },\n    {\n      \"inForceSince\": null,\n      \"setTotalPct\": null,\n      \"item\": \"All-in landed cost\",\n      \"usd\": 14597.14\n    }\n  ],\n  \"totalDutyPct\": 45.5,\n  \"tradePreference\": {\n    \"applied\": false,\n    \"agreementsForOrigin\": [],\n    \"note\": \"Not applied. These figures use the general (column 1) rate plus the added duties; no free-trade-agreement or p ...\"\n  },\n  \"notes\": [\n    \"Freight not given, counted as $0.\",\n    \"Insurance not given, counted as $0.\",\n    \"Quantity not given, counted as 0 (it matters only for a line with a per-unit duty).\",\n    \"Mode not given, counted as ocean (the harbor maintenance fee applies to ocean freight only).\"\n  ],\n  \"conditional\": [],\n  \"notCounted\": [\n    \"Section 232 (steel, aluminum, copper, vehicles and parts, lumber and wood products) (partly counted: plain-percentage rows only)\",\n    \"antidumping and countervailing duty\",\n    \"any free-trade-agreement or preference rate (for example USMCA): not applied, see tradePreference\"\n  ],\n  \"importBans\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "Find a tariff code",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "YOUR_KEY",
+            "disabled": true,
+            "description": "Optional. Commercial keys only. Leave this off for the free tier (10 calls a minute per address)."
+          }
+        ],
+        "url": {
+          "raw": "https://tariffchanges.com/api/v1/headings?q=leather%20handbags",
+          "protocol": "https",
+          "host": [
+            "tariffchanges",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "headings"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "leather handbags"
+            }
+          ]
+        },
+        "description": "Find tariff headings and lines by words or by digits. Optional: limit."
+      },
+      "response": [
+        {
+          "name": "Example (trimmed, real answer from Dec 21, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://tariffchanges.com/api/v1/headings?q=leather%20handbags",
+              "protocol": "https",
+              "host": [
+                "tariffchanges",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "headings"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "leather handbags"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"ok\": true,\n  \"disclaimer\": \"This is an estimate from public sources, not a customs ruling, not legal or tax advice, and not a substitute for a licensed customs broker or counsel. Duty, fees and AD/CVD can change without notice. Classification is your or your broker's responsibility. We do not file entries.\",\n  \"dataAsOf\": {\n    \"label\": \"Dec 21, 2026, 8:19 AM EST\",\n    \"generatedAt\": \"2026-12-21T13:19:06.112Z\",\n    \"htsRevision\": \"2026HTSRev24\",\n    \"noticesCheckedAt\": \"2026-12-21T06:03:00.066Z\",\n    \"dataHash\": \"e6ed971c64a2280bc457d2c74d88ab861bead429\"\n  },\n  \"query\": {\n    \"q\": \"leather handbags\",\n    \"limit\": 20\n  },\n  \"headings\": [\n    {\n      \"heading\": \"4202\",\n      \"chapter\": \"42\",\n      \"title\": \"Trunks, suitcases, vanity cases, attache cases, briefcases, school sat ...\",\n      \"lines\": 108,\n      \"page\": \"https://tariffchanges.com/rate/?h=4202\"\n    }\n  ],\n  \"lines\": [],\n  \"total\": {\n    \"headings\": 1,\n    \"lines\": 0\n  },\n  \"hint\": null,\n  \"next\": \"Pass a line's hts to /api/v1/rate or /api/v1/landed-cost with an origin from /api/v1/countries. Word search matches heading titles and a list of everyday words; search by code to list the lines.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Countries covered",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Key",
+            "value": "YOUR_KEY",
+            "disabled": true,
+            "description": "Optional. Commercial keys only. Leave this off for the free tier (10 calls a minute per address)."
+          }
+        ],
+        "url": {
+          "raw": "https://tariffchanges.com/api/v1/countries",
+          "protocol": "https",
+          "host": [
+            "tariffchanges",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "countries"
+          ],
+          "query": []
+        },
+        "description": "The origin countries the rates cover (87 today). Use the code as the origin parameter."
+      },
+      "response": [
+        {
+          "name": "Example (trimmed, real answer from Dec 21, 2026)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://tariffchanges.com/api/v1/countries",
+              "protocol": "https",
+              "host": [
+                "tariffchanges",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "countries"
+              ],
+              "query": []
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"ok\": true,\n  \"disclaimer\": \"This is an estimate from public sources, not a customs ruling, not legal or tax advice, and not a substitute for a licensed customs broker or counsel. Duty, fees and AD/CVD can change without notice. Classification is your or your broker's responsibility. We do not file entries.\",\n  \"dataAsOf\": {\n    \"label\": \"Dec 21, 2026, 8:19 AM EST\",\n    \"generatedAt\": \"2026-12-21T13:19:06.112Z\",\n    \"htsRevision\": \"2026HTSRev24\",\n    \"noticesCheckedAt\": \"2026-12-21T06:03:00.066Z\",\n    \"dataHash\": \"e6ed971c64a2280bc457d2c74d88ab861bead429\"\n  },\n  \"countries\": [\n    {\n      \"code\": \"CN\",\n      \"name\": \"China\"\n    },\n    {\n      \"code\": \"VN\",\n      \"name\": \"Vietnam\"\n    },\n    {\n      \"code\": \"IN\",\n      \"name\": \"India\"\n    }\n  ],\n  \"count\": 87,\n  \"page\": \"https://tariffchanges.com/rate/\"\n}"
+        }
+      ]
+    }
+  ]
+}
